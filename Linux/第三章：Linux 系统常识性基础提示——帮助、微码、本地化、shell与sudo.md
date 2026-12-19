@@ -1,6 +1,6 @@
 这是[《Linux 桌面搭建流程》](https://zhida.zhihu.com/search?content_id=289397120&content_type=Article&match_order=1&q=%E3%80%8ALinux+%E6%A1%8C%E9%9D%A2%E6%90%AD%E5%BB%BA%E6%B5%81%E7%A8%8B%E3%80%8B&zhida_source=entity)专栏的第三章。对应 [Void 文档中关于配置的部分](https://docs.voidlinux.org/config/index.html)  ，具体包括了从 [3.1 Package Documentation](https://docs.voidlinux.org/config/package-documentation/index.html) 到 [3.4 Users and Groups](https://docs.voidlinux.org/config/users-and-groups.html) 的阅读提示。
 
-## 软件包手册（帮助文档）
+# 软件包手册（帮助文档）
 
 本节为 [3.1. Package Documentation](https://docs.voidlinux.org/config/package-documentation/index.html) 和 [3.1.1. Manual Pages](https://docs.voidlinux.org/config/package-documentation/man.html) 的阅读提示与补充。
 
@@ -83,7 +83,7 @@ SEE ALSO
 
 软件作者有时会给一些额外的提示，它们通常存放在 `/usr/share/doc/` 中，其中的文件可以直接通过 `less 文件` 打开。如果你想把文件直接输出到命令行中，可以使用 `cat 文件` 命令，但要明白它只适合短文件。比这个额外提示还要少见一点的是配置示例，通常是配置文件比较复杂，作者把完整的默认配置和实用说明直接通过示例的方式提供给你，通常在 `/usr/share/examples/` 中。
 
-## 硬件微码
+# 硬件微码
 
 本节对应 [3.2. Firmware](https://docs.voidlinux.org/config/firmware.html#firmware)  。
 
@@ -95,7 +95,7 @@ SEE ALSO
 
 微码更新主要用于修复 CPU/GPU 的缺陷，包括安全漏洞、功能与稳定性问题。现代 CPU 为了追求高性能而使用的“推测执行”（Speculative Execution）机制被滥用了。简单说，CPU 为了快，会“猜”着提前执行一些指令，即便后来发现猜错了，计算留下的痕迹（比如缓存状态）也可能被攻击者利用，从而侧信道地“偷看”到本不该访问的**敏感数据**（如密码、密钥）。这些缓解措施的共同代价是可能带来一定的**性能回退**，尤其是在 I/O 密集或系统调用频繁的场景下，影响程度通常在百分之几左右。对于绝大多数个人和服务器场景，**保持内核和微码更新，让默认的缓解措施生效，是安全和性能之间最稳妥的平衡**。只有在隔离的、性能极度敏感且安全边界可控的特定环境中，才需要考虑谨慎地评估禁用某些缓解措施的风险与收益。
 
-## 本地化
+# 本地化
 
 本节对应 [3.3. Locales and Translations](https://docs.voidlinux.org/config/locales.html) 。
 
@@ -107,7 +107,7 @@ SEE ALSO
 
 即便使用 `en_US.UTF-8` 你之后依然可以在图形界面或 SSH 终端中正常查看和输入中文，因为现代终端模拟器都支持 UTF-8。后期如果真的需要 TTY 中文显示，可以考虑安装并配置 `zhcon` 等工具，但这并非安装阶段的必要步骤。
 
-## 命令行 shell
+# 命令行 shell
 
 本节对应 [3.4. Users and Groups ： Default shell 节](https://docs.voidlinux.org/config/users-and-groups.html) 。
 
@@ -119,7 +119,7 @@ SEE ALSO
 
 `fish` (Friendly Interactive Shell）主打一个开箱即用，无需任何配置就能自带语法高亮、基于历史的智能补全和极友好的提示，对新手极其友好，但是它**不遵循 POSIX 标准**，语法独特，脚本通常无法直接在 `bash` `zsh` 上运行。
 
-## 用户组与 `sudo`
+# 用户组与 `sudo`
 
 本节对应 [3.4. Users and Groups ：sudo 节](https://docs.voidlinux.org/config/users-and-groups.html) 。
 
@@ -130,3 +130,20 @@ SEE ALSO
 `visudo` 就是为解决这个问题而存在的：它在保存前会强制检查语法，发现错误就不让存盘，并提示你出错的行号。所以：**只要改 sudoers，就必须用 `visudo`。它会在你保存时“兜底”，防止一个笔误让整个系统无法提权。**
 
 Linux 使用**用户组**来管理权限，比如 `wheel` 用户组一般用来授予 `sudo` 的权限（注意这也是一种约定的习惯，比如 Void、Arch、Fedora 等常用 `wheel`；Debian/Ubuntu 默认常用 `sudo` 组）。正如 [Void 文档中关于 sudo](https://docs.voidlinux.org/config/users-and-groups.html#sudo) 的介绍，**使用 visudo** 授予 `wheel` 用户组 `sudo` 权限，并通过 `usermod -aG wheel 用户名` 将用户加入 `wheel` 组中，该用户就可以使用 `sudo` 来提权了。在这里 `-a` 指 `add` ，否则就是替换成指定组； `-G` 就是 `group` 的意思。
+
+# 你需要记住什么
+
+- 按 `--help` → `man` → `/usr/share/doc/` → `/usr/share/examples/` 的顺序查找本地帮助。
+- `man` 可能有多章节同名页面，必要时用 `man 1 xxx`、`man 5 xxx` 指定章节；默认只显示第一个匹配项。
+- `man` 默认用 `less` 浏览： `q` 退出、`j/k` 上下行、`/` 查找、`n/N` 下一个/上一个。
+- 微码更新是底层安全保障。按 CPU/GPU 品牌安装对应微码包；保持内核和微码更新、让默认缓解措施生效，是个人和服务器场景下安全与性能的稳妥平衡。
+- 安装阶段不要全局设置中文 locale，TTY 通常缺少中文字形。
+- 默认 shell 是 `bash`，但不必急着换。换默认 shell 用 `chsh`，不要手改 `/etc/passwd`。
+- 平时保持低权限，需要时用 `sudo`，不要长期以 root 运行。
+- **改 `/etc/sudoers` 必须用 `visudo`**。
+
+---
+
+# 下一步
+
+下一部分的指引认为你跟随 [Void 的官方文档](https://link.zhihu.com/?target=https%3A//docs.voidlinux.org/) 至少推进到了 [3.5. Services and Daemons - runit](https://docs.voidlinux.org/config/services/index.html) ，讲解与服务和日志的相关内容。
