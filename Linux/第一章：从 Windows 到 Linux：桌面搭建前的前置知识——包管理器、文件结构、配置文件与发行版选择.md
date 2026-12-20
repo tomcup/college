@@ -145,7 +145,7 @@ Linux 软件通常不会像 Windows 大量软件使用注册表，而是分散�
 
 Void 下载镜像在 [下载页面](https://voidlinux.org/download/) ，但是一般而言会选择国内镜像，你可以在 [镜像页面](https://xmirror.voidlinux.org) 进行选择。如下载页面所说，请导航到 /live/current 目录下载。
 
-你会发现不少选项，一般会选择 x86_64 的 base 版本。xfce 版本包含了一个比较简陋的 xfce 桌面，本系列用不到。你还会发现有 musl 版本，本系列使用 glibc 版本，更多信息请转到 [[EXTRA 1：musl 杂谈——Void 的另一种 libc，以及你该不该选它]]。
+你会发现不少选项，一般会选择 x86_64 的 base 版本。xfce 版本包含了一个比较简陋的 xfce 桌面，本系列用不到。你还会发现有 musl 版本，本系列使用 glibc 版本，更多信息请转到 [[间章 1-2：musl 杂谈——Void 的另一种 libc，以及你该不该选它]]。
 
 省流选择，这里用清华镜像（有时效性，注意版本更迭）：[void-live-x86_64-20250202-base.iso](https://mirrors.tuna.tsinghua.edu.cn/voidlinux/live/current/void-live-x86_64-20250202-base.iso "void-live-x86_64-20250202-base.iso")
 
