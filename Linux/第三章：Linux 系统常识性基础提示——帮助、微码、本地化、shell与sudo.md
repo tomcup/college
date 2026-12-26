@@ -129,6 +129,12 @@ SEE ALSO
 
 `visudo` 就是为解决这个问题而存在的：它在保存前会强制检查语法，发现错误就不让存盘，并提示你出错的行号。所以：**只要改 sudoers，就必须用 `visudo`。它会在你保存时“兜底”，防止一个笔误让整个系统无法提权。**
 
+> `sudo` 在没有 NOPASSWD 设置下提权时会让用户输入登录密码，在输入时，它默认是不显示密码的，体现为敲击键盘什么反应都没有。有一个选项可以将输入通过 `*` 反馈出来的选项：在 `sudoers` 中添加设置
+> 
+> ```text
+> Defaults pwfeedback    # （个人建议）独立一行；也可以添加在其它 Defaults 后
+> ```
+
 Linux 使用**用户组**来管理权限，比如 `wheel` 用户组一般用来授予 `sudo` 的权限（注意这也是一种约定的习惯，比如 Void、Arch、Fedora 等常用 `wheel`；Debian/Ubuntu 默认常用 `sudo` 组）。正如 [Void 文档中关于 sudo](https://docs.voidlinux.org/config/users-and-groups.html#sudo) 的介绍，**使用 visudo** 授予 `wheel` 用户组 `sudo` 权限，并通过 `usermod -aG wheel 用户名` 将用户加入 `wheel` 组中，该用户就可以使用 `sudo` 来提权了。在这里 `-a` 指 `add` ，否则就是替换成指定组； `-G` 就是 `group` 的意思。
 
 # 你需要记住什么
